@@ -31,12 +31,6 @@ public enum AnimeDefaultGenreType
 public class PluginConfiguration : BasePluginConfiguration
 {
     /// <summary>
-    /// The shortest cache window AniDB metadata may be reused for. AniDB permits few requests
-    /// per IP per day, and a shorter window would get a library of any size banned mid-scan.
-    /// </summary>
-    public const int MinimumCacheAgeDays = 7;
-
-    /// <summary>
     /// The shortest gap between two AniDB requests. AniDB bans a client that sends them
     /// closer together than roughly two seconds, so no lower value is accepted.
     /// </summary>
@@ -47,8 +41,6 @@ public class PluginConfiguration : BasePluginConfiguration
     /// and one a single user attached to it.
     /// </summary>
     public const int DefaultMinimumTagWeight = 400;
-
-    private int _maxCacheAge = MinimumCacheAgeDays;
 
     private int _requestIntervalMs = MinimumRequestIntervalMs;
 
@@ -63,7 +55,6 @@ public class PluginConfiguration : BasePluginConfiguration
         TidyGenreList = true;
         TitleCaseGenres = true;
         AnimeDefaultGenre = AnimeDefaultGenreType.Anime;
-        MaxCacheAge = 7;
         AniDbReplaceGraves = true;
         IncludeAdultTags = false;
         ImportGenres = true;
@@ -134,16 +125,6 @@ public class PluginConfiguration : BasePluginConfiguration
     public bool TitleCaseGenres { get; set; }
 
     public AnimeDefaultGenreType AnimeDefaultGenre { get; set; }
-
-    /// <summary>
-    /// Gets or sets the number of days cached series metadata is reused before AniDB is
-    /// queried again. Clamped to at least <see cref="MinimumCacheAgeDays"/> days.
-    /// </summary>
-    public int MaxCacheAge
-    {
-        get => Math.Max(_maxCacheAge, MinimumCacheAgeDays);
-        set => _maxCacheAge = value;
-    }
 
     public bool AniDbReplaceGraves { get; set; }
 
