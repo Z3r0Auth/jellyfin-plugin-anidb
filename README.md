@@ -72,8 +72,10 @@ sequel and prequel relations it records between entries.
   it can be: weekly while it airs (and for two weeks either side), every two weeks before that and
   for two months after, then monthly, then every two months once it ended over half a year ago,
   with three more days for each year since. An anime with no end date stays weekly until four
-  weeks pass without a new episode. The request spacing is a setting, with a floor the plugin
-  will not go below. The plugin page's **Status** section shows the ban state, the request
+  weeks pass without a new episode. The **Refresh due AniDB metadata** scheduled task (daily at
+  5 AM by default, changeable under Dashboard → Scheduled Tasks) fetches the entries that have
+  come due, airing shows first and at most 100 a run, and refreshes the items filled from them.
+  The request spacing is a setting, with a floor the plugin will not go below. The plugin page's **Status** section shows the ban state, the request
   queue and how fresh each mapping source is.
 
 ## Installation
