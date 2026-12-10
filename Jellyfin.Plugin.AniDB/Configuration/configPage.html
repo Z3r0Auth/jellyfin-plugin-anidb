@@ -35,7 +35,8 @@
                         <h3>AniDB bans clients, addresses and VPNs that ask too often</h3>
                         <p>AniDB allows one request every few seconds from an IP address and bans one that goes past that, for anything from 15 minutes to a day. The ban is on your address, not on this plugin, so it also stops anything else on the same connection from reaching AniDB.</p>
                         <p>The first scan of a library is where this is most likely: it asks about every show at once. The plugin paces its requests, waits a ban out rather than retrying into it, and keeps using what it has already cached, so a ban costs you missing metadata for a while rather than anything permanent - refresh those items once it has lifted. It is worth scanning a handful of shows first and letting the rest follow.</p>
-                        <p>Do not lower <em>Maximum Cache Age</em> or <em>Request Interval</em> below their defaults, and raise the interval if anything else on this address talks to AniDB. If a scan seems to have stalled, check the status below before restarting anything: restarting does not clear a ban.</p>
+                        <p>Cached entries are fetched again on a schedule that follows each anime's air dates: every two weeks before it airs, weekly from two weeks before its first episode until two weeks after its last, every two weeks for the two months after that, monthly until half a year has passed, and every two months from then on, plus three days for each full year since it ended. A show with no end date stays weekly until four weeks pass without a new episode.</p>
+                        <p>Do not lower <em>Request Interval</em> below its default, and raise it if anything else on this address talks to AniDB. If a scan seems to have stalled, check the status below before restarting anything: restarting does not clear a ban.</p>
                     </div>
 
                     <div class="anidbStatus">
@@ -189,11 +190,6 @@
                                 <option id="optDefaultGenreAnime" value="Anime">Anime</option>
                                 <option id="optDefaultGenreAnimation" value="Animation">Animation</option>
                             </select>
-                        </div>
-                        <div class="inputContainer">
-                            <label class="inputeLabel inputLabelUnfocused" for="chkMaxCacheAge">Maximum Cache Age</label>
-                            <input id="chkMaxCacheAge" name="chkMaxCacheAge" type="number" is="emby-input" min="7" />
-                            <div class="fieldDescription">How many days cached series metadata will be reused before fetching new metatdata from AniDB. Minimum 7 days: AniDB allows only a low number of requests per IP per day, and shorter windows will get your server banned.</div>
                         </div>
                         <div class="inputContainer">
                             <label class="inputeLabel inputLabelUnfocused" for="chkRequestIntervalMs">Request Interval (ms)</label>
@@ -365,7 +361,6 @@
                             document.getElementById('chkTitleCaseGenres').checked = config.TitleCaseGenres;
                             document.getElementById('chkTidyGenres').checked = config.TidyGenreList;
                             document.getElementById('animeDefaultGenre').value = config.AnimeDefaultGenre;
-                            document.getElementById('chkMaxCacheAge').value = config.MaxCacheAge;
                             document.getElementById('chkRequestIntervalMs').value = config.RequestIntervalMs;
                             document.getElementById('chkAniDbReplaceGraves').checked = config.AniDbReplaceGraves;
                             document.getElementById('chkIncludeAdultTags').checked = config.IncludeAdultTags;
@@ -396,7 +391,6 @@
                             config.TitleCaseGenres = document.getElementById('chkTitleCaseGenres').checked;
                             config.TidyGenreList = document.getElementById('chkTidyGenres').checked;
                             config.AnimeDefaultGenre = document.getElementById('animeDefaultGenre').value;
-                            config.MaxCacheAge = document.getElementById('chkMaxCacheAge').value;
                             config.RequestIntervalMs = document.getElementById('chkRequestIntervalMs').value;
                             config.AniDbReplaceGraves = document.getElementById('chkAniDbReplaceGraves').checked;
                             config.IncludeAdultTags = document.getElementById('chkIncludeAdultTags').checked;

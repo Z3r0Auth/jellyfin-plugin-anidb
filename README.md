@@ -68,8 +68,12 @@ sequel and prequel relations it records between entries.
 - **Staying unbanned.** AniDB bans a client that asks too often. Requests are queued and spaced
   apart, documents are cached and reused rather than fetched per episode, refused ids are
   remembered rather than asked about again, and a detected ban is waited out with a backoff that
-  survives a server restart. The spacing and the cache lifetime are settings, with floors the
-  plugin will not go below. The plugin page's **Status** section shows the ban state, the request
+  survives a server restart. A cached document is kept for as long as the anime's air dates say
+  it can be: weekly while it airs (and for two weeks either side), every two weeks before that and
+  for two months after, then monthly, then every two months once it ended over half a year ago,
+  with three more days for each year since. An anime with no end date stays weekly until four
+  weeks pass without a new episode. The request spacing is a setting, with a floor the plugin
+  will not go below. The plugin page's **Status** section shows the ban state, the request
   queue and how fresh each mapping source is.
 
 ## Installation

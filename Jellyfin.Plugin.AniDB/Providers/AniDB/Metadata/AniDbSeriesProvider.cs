@@ -727,15 +727,24 @@ public partial class AniDbSeriesProvider : IRemoteMetadataProvider<Series, Serie
     /// <summary>
     /// Whether the cached document of an anime has to be downloaded before it can be read.
     /// </summary>
+    /// <remarks>
+    /// How long a copy is good for follows where the anime stands in its run, as
+    /// <see cref="AniDbCacheSchedule"/> lays out, rather than one age for every anime.
+    /// </remarks>
     /// <param name="seriesDataPath">The path of the cached document.</param>
-    /// <returns><c>true</c> when there is no usable copy on disk.</returns>
-    private static bool NeedsDownload(string seriesDataPath)
+    /// <returns><c>true</c> when there is no usable copy on disk, or the copy is due to be replaced.</returns>
+    internal static bool NeedsDownload(string seriesDataPath)
     {
         var fileInfo = new FileInfo(seriesDataPath);
 
-        return !fileInfo.Exists
-            || fileInfo.Length == 0
-            || DateTime.UtcNow - fileInfo.LastWriteTimeUtc > TimeSpan.FromDays(Plugin.Instance.Configuration.MaxCacheAge);
+        if (!fileInfo.Exists || fileInfo.Length == 0)
+        {
+            return true;
+        }
+
+        var now = DateTime.UtcNow;
+
+        return now - fileInfo.LastWriteTimeUtc > AniDbCacheSchedule.GetMaxAge(fileInfo, now);
     }
 
     /// <summary>
